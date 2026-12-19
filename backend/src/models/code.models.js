@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema(
+const codeSchema = new mongoose.Schema(
     {
         code: {
             type: String,

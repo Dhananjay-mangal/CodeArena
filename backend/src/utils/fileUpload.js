@@ -7,7 +7,7 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET,
 })
 
-const uploadFile = async (localFilePath) => {
+const fileUpload = async (localFilePath) => {
     if(!localFilePath) throw new Error("File path is required");
     
     try{
@@ -26,4 +26,4 @@ const uploadFile = async (localFilePath) => {
     }  
 }
 
-export { uploadFile }
+export { fileUpload }

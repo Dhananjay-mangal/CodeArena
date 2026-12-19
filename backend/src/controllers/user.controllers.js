@@ -1,6 +1,6 @@
 import { User } from '../models/user.models.js';
 import { Code } from '../models/code.models.js';
-import { AsyncHandler } from '../utils/asyncHandler.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
 import { apiError } from '../utils/apiError.js';
 import jwt from 'jsonwebtoken';
 import { apiResponse } from '../utils/apiResponse.js';
@@ -26,7 +26,7 @@ const generateTokens = async (userId) => {
     }
 }
 
-const registration = AsyncHandler(async (req, res) => {
+const registration = asyncHandler(async (req, res) => {
     const { username, email, password, fullname, role } = req.body;
     if (!username || !email || !password || !role) {
         return res.status(400).json(new apiError(400, "User or email or password or role is missing"));
@@ -52,7 +52,7 @@ const registration = AsyncHandler(async (req, res) => {
     }
 })
 
-const login = AsyncHandler(async (req, res) => {
+const login = asyncHandler(async (req, res) => {
     const { email, password } = req.body;
     if (!email || !password) {
         return res.status(401).json(new apiError(401, "Email or password is missing"));
@@ -79,7 +79,7 @@ const login = AsyncHandler(async (req, res) => {
         );
 })
 
-const logout = AsyncHandler(async (req, res) => {
+const logout = asyncHandler(async (req, res) => {
     await User.findByIdAndUpdate(req.user._id, {
         $unset: { refreshToken: 1 }
     });
@@ -90,7 +90,7 @@ const logout = AsyncHandler(async (req, res) => {
         .json(new apiResponse(200, null, "Logged out successfully"));
 });
 
-const getcurrUser = AsyncHandler(async (req, res) => {
+const getcurrUser = asyncHandler(async (req, res) => {
     const user_id = req.user?._id;
     if (!user_id) return res.status(401).json(new apiError(401, "Error fetching the user"));
     const user = await User.findById(user_id).select("-password -role");
@@ -98,7 +98,7 @@ const getcurrUser = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200,user, "User Fetched Successfully"));
 });
 
-const changePassword = AsyncHandler(async (req, res) => {
+const changePassword = asyncHandler(async (req, res) => {
     const { oldPassword, newPassword } = req.body;
     if (!oldPassword || !newPassword) {
         return res.status(401).json(new apiError(401, "Old password or new password is missing"));
@@ -116,7 +116,7 @@ const changePassword = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, null, "Password changed successfully"));
 })
 
-const refreshAccessToken = AsyncHandler(async (req, res) => {
+const refreshAccessToken = asyncHandler(async (req, res) => {
     const token = req.cookies?.refreshToken || req.body?.refreshToken;
     if (!token) {
         return res.status(401).json(new apiError(401, "Refresh token is missing"));
@@ -141,7 +141,7 @@ const refreshAccessToken = AsyncHandler(async (req, res) => {
         .json(new apiResponse(200, null, "Access token refreshed successfully"));
 })
 
-const changeProfilePhoto = AsyncHandler(async (req, res) => {
+const changeProfilePhoto = asyncHandler(async (req, res) => {
     const profilePath = req.files?.profilePhoto?.[0]?.path;
     if (!profilePath) {
         return res.status(401).json(new apiError(401, "Profile photo is missing"));
@@ -154,7 +154,7 @@ const changeProfilePhoto = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, user, "Profile photo updated successfully"));
 })
 
-const updateProfile = AsyncHandler(async (req, res) => {
+const updateProfile = asyncHandler(async (req, res) => {
     const { username, email, fullname } = req.body;
     if(!username && !email && !fullname){
         return res.status(401).json(new apiError(401, "No data provided for update"));
@@ -188,7 +188,7 @@ const updateProfile = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, safeUser, "Profile updated successfully"));
 })
 
-const deleteProfile = AsyncHandler(async (req, res) => {
+const deleteProfile = asyncHandler(async (req, res) => {
     const user = await User.findById(req.user._id);
     if(!user){
         return res.status(404).json(new apiError(404, "User not found"));
@@ -198,7 +198,7 @@ const deleteProfile = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, null, "Profile deleted successfully"));
 })
 
-const searchUser = AsyncHandler(async (req, res) => {
+const searchUser = asyncHandler(async (req, res) => {
     const { query } = req.query;
     if(!query){
         return res.status(401).json(new apiError(401, "Search query is missing"));
@@ -217,7 +217,7 @@ const searchUser = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, users, "Users found successfully"));
 })
 
-const getuserLogs = AsyncHandler(async (req, res) => {
+const getuserLogs = asyncHandler(async (req, res) => {
     const problem_id = req.params.problem_id;
     if(!problem_id){
         return res.status(401).json(new apiError(401, "Problem ID is missing"));
@@ -229,7 +229,7 @@ const getuserLogs = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, logs, "Logs fetched successfully")); 
 })
 
-const codeprofile = AsyncHandler(async (req, res) => { 
+const codeprofile = asyncHandler(async (req, res) => { 
     const history = await Code.find({ writer: req.user._id }) 
     .select("problem_id code state createdAt") 
     .populate("problem_id", "title difficulty") 
@@ -238,7 +238,7 @@ const codeprofile = AsyncHandler(async (req, res) => {
     return res.status(200).json(new apiResponse(200, history, "Coding history fetched successfully")); 
 });
 
-const getotheruser = AsyncHandler(async (req, res) => { 
+const getotheruser = asyncHandler(async (req, res) => { 
     const user = await User.findById(req.params.id).select("-password -refreshToken"); 
     if (!user) throw new apiError(404, "User not found"); 
 

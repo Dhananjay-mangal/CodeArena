@@ -3,6 +3,7 @@ import cors from "cors"
 import cookieParser from "cookie-parser"
 import {userRoute} from "./routes/user.routes.js"
 import {systemRoute} from "./routes/system.routes.js"
+import path from "path"
 
 const app = express()
 
