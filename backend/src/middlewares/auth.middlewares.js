@@ -3,7 +3,7 @@ import { User } from '../models/user.model.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { apiError } from '../utils/apiError.js';
 
-const verifyToken = asyncHandler(async (req, res, next) => {
+const verifyJWT = asyncHandler(async (req, res, next) => {
     const token = req.cookies?.accessToken || req.header("Authorization")?.replace("Bearer ", "");
     if(!token) throw new apiError(401, "Unauthorized request - Token not found");
 
@@ -19,4 +19,4 @@ const verifyToken = asyncHandler(async (req, res, next) => {
     next();
 })
 
-export { verifyToken };
+export { verifyJWT };
