@@ -14,7 +14,10 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
         throw new ApiError(401, error.name === "TokenExpiredError" ? "Token expired" : "Invalid token"); 
     }
 
-    const user = await User.findById(decoded._id).select("-password -refreshToken");
+    const user = await User.findById(decoded.id).select("-password -refreshToken");
+    if (!user) {
+        throw new apiError(401, "User not found");
+    }
     req.user = user;
     next();
 })
