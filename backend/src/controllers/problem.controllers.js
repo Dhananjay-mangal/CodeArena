@@ -74,41 +74,45 @@ const submit_problem = asyncHandler(async (req, res) => {
     const cleanup = () => {
         files.forEach((f) => {
             if (f && fs.existsSync(f)) {
-                fs.unlinkSync(f);
+                try {
+                    fs.unlinkSync(f);
+                } catch (error) {
+                    console.log("File cleanup error:", error.message);
+                }
             }
         });
     };
 
-    if (!req.user || !["admin", "setter"].includes(req.user.role)) {
-        cleanup();
-        return res.status(403).json(new apiResponse(403, null, "You are not allowed to submit problems"));
-    }
-
-    const nums = [output_lines, input_lines, time_limit, memory_limit].map(Number);
-
-    if (!title?.trim() || !problem?.trim() || nums.some((n) => !Number.isFinite(n) || n <= 0)) {
-        cleanup();
-        return res.status(400).json(new apiResponse(400, null, "Invalid or missing problem details"));
-    }
-
-    if (!["Easy", "Medium", "Hard"].includes(difficulty)) {
-        cleanup();
-        return res.status(400).json(new apiResponse(400, null, "Invalid difficulty"));
-    }
-
-    if (!testcases || !expected) {
-        cleanup();
-        return res.status(400).json(new apiResponse(400, null, "Both testcase and expected files are required"));
-    }
-
-    let testcase_path, expected_path;
     try {
+        if (!req.user || !["admin", "setter"].includes(req.user.role)) {
+            cleanup();
+            return res.status(403).json(new apiResponse(403, null, "You are not allowed to submit problems"));
+        }
+
+        const nums = [output_lines, input_lines, time_limit, memory_limit].map(Number);
+
+        if (!title?.trim() || !problem?.trim() || nums.some((n) => !Number.isFinite(n) || n <= 0)) {
+            cleanup();
+            return res.status(400).json(new apiResponse(400, null, "Invalid or missing problem details"));
+        }
+
+        if (!["Easy", "Medium", "Hard"].includes(difficulty)) {
+            cleanup();
+            return res.status(400).json(new apiResponse(400, null, "Invalid difficulty"));
+        }
+
+        if (!testcases || !expected) {
+            cleanup();
+            return res.status(400).json(new apiResponse(400, null, "Both testcase and expected files are required"));
+        }
+
+        let testcase_path, expected_path;
         testcase_path = await fileUpload(testcases);
         expected_path = await fileUpload(expected);
 
         if (!testcase_path || !expected_path) return res.status(500).json(new apiError(500, "Error uploading the files"));
 
-        const pro = await Problem.create({ problem: problem, difficulty: difficulty, submiter: req.user._id, input_lines: nums[1], output_lines: nums[0], testcases: testcase_path, expected: expected_path, time_limit: nums[2], memory_limit: nums[3], title: title.trim() });
+        const pro = await Problem.create({ problem: problem, difficulty: difficulty, submiter: req.user._id, input_lines: nums[1], output_lines: nums[0], testcases: testcase_path, expected: expected_path, time_limit: nums[2], memory_limit: nums[3], title: title.trim(), state: req.user.role === "admin" ? "accepted" : "pending", });
         const created = await Problem.findById(pro._id).select("-input_lines -output_lines -testcases -expected");
 
         if (!created) return res.status(500).json(new apiError(500, "Error saving the problem"));
