@@ -19,7 +19,7 @@ problemRouter.route("/get-history").post(verifyJWT, get_history_prob);
 
 problemRouter.route("/submit-problem").post(
     verifyJWT,
-    check_ps,
+    verifyPS,
     upload.fields([{ name: "testcases", maxCount: 1 }, {
         name: "expected",
         maxCount: 1

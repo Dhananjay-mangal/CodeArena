@@ -12,7 +12,7 @@ const HIDDEN = "-testcases -expected -input_lines -output_lines -state";
 const HIDDEN_PROJECTION = { testcases: 0, expected: 0, input_lines: 0, output_lines: 0, state: 0 };
 
 const getallproblems = asyncHandler(async (req, res) => {
-    const problems = Problem.find({ state: "accepted" }).select(HIDDEN).sort({ createdAt: -1 });
+    const problems = await Problem.find({ state: "accepted" }).select(HIDDEN).sort({ createdAt: -1 });
 
     if (!problems) return res.status(401).json(new apiError(401, "No Problems Found"));
     return res.status(200).json(new apiResponse(200, problems, "Problems Fetched Successufully"));
