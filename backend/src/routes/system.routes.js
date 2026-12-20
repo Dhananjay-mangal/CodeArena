@@ -1,8 +1,8 @@
 import { Router } from "express"; 
 import { systemcheck } from "../controllers/system.controller.js"; 
 
-const systemRoute = Router(); 
+const systemRouter = Router(); 
 
-systemRoute.route("/system-check").get(systemcheck); 
+systemRouter.route("/system-check").get(systemcheck); 
 
-export { systemRoute };
+export { systemRouter };

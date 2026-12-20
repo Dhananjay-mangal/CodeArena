@@ -7,3 +7,5 @@ const verifyPS = asyncHandler(async (req, res, next) => {
     }
     next();
 })
+
+export {verifyPS}
