@@ -9,6 +9,7 @@ import axios from "axios";
 import { Problem } from "../models/problem.models.js";
 import { Code } from "../models/code.models.js";
 import fs from "fs/promises";
+import { promisify } from "util";
 
 const SANDBOX_ROOT = process.env.SANDBOX_ROOT || "F:/CodeArena/backend/sandbox"
 const CONTAINER_ROOT = "/usr/src/sandbox";

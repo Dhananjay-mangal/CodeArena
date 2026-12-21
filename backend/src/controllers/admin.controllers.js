@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
-import { Problem } from "../model/problem.models.js";
-import { User } from "../model/user.models.js";
-import { Code } from "../model/code.models.js";
+import { Problem } from "../models/problem.models.js";
+import { User } from "../models/user.models.js";
+import { Code } from "../models/code.models.js";
 import { apiError } from "../utils/apiError.js";
 import { apiResponse } from "../utils/apiResponse.js";
 import { asyncHandler } from "../utils/asynchandler.js";
