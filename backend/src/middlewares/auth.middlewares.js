@@ -11,7 +11,7 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
     try{
         decoded = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
     }catch(error){
-        throw new ApiError(401, error.name === "TokenExpiredError" ? "Token expired" : "Invalid token"); 
+        throw new apiError(401, error.name === "TokenExpiredError" ? "Token expired" : "Invalid token"); 
     }
 
     const user = await User.findById(decoded.id).select("-password -refreshToken");

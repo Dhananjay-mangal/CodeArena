@@ -101,13 +101,13 @@ const run_code = asyncHandler(async (req, res) => {
     if (!EXTENSIONS[language]) return res.status(400).json(new apiError(400, "Invalid language"));
     if (!mongoose.isValidObjectId(problem_id)) return res.status(400).json(new apiError(400, "Invalid problem id")); 
 
-    const problem = await Problem.findOne({_id: problem_id, state: "accepted"});
-    if (!problem) return res.status(404).json(new apiError(404, "Problem not found"));
+    const problem = await Problem.findOne({_id: problem_id, State: "Accepted"});
+    if (!problem) return res.status(404).json(new apiError(404, "Problem not found or not accepted"));
 
     const pool = cons[language];
     if (!pool.pool.length) return res.status(503).json(new apiError(503, "Code runner is not available")); 
 
-    const submission = await Code.create({code, problem_id, writer:req.user._id, language});
+    const submission = await Code.create({code, problemId: problem_id, writer:req.user._id, language});
     await Problem.findByIdAndUpdate(problem_id, { $inc: { submissions: 1 } });
 
     const container = await pool.acquire();
@@ -205,7 +205,7 @@ const getsubmission = asyncHandler(async (req, res) => {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) return res.status(400).json(new apiError(400, "Invalid id"));
 
-    const sub = await Code.findById(id).populate("problem_id", "title difficulty"); 
+    const sub = await Code.findById(id).populate("problemId", "title difficulty"); 
 
     if (!sub) return res.status(404).json(new apiError(404, "Submission not found"));
 

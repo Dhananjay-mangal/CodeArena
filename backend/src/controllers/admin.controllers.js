@@ -68,7 +68,7 @@ const accept_reject = asyncHandler(async (req, res) => {
     }
 
     if (decision === "rejected") {
-        await Code.deleteMany({ problem_id: problem._id });
+        await Code.deleteMany({ problemId: problem._id });
         await Problem.findByIdAndDelete(problem_id);
         return res.status(200).json(new apiResponse(200, null, "Problem rejected and deleted successfully"));
     }
