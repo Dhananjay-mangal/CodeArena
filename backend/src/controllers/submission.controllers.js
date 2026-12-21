@@ -1,13 +1,13 @@
 import { execFile } from "child_process";
-import { apiError } from "../utils/apiError";
-import { asyncHandler } from "../utils/asyncHandler";
-import { apiResponse } from "../utils/apiResponse";
-import { cons } from "../utils/containerpools";
+import { apiError } from "../utils/apiError.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+import { apiResponse } from "../utils/apiResponse.js";
+import { cons } from "../utils/containerpools.js";
 import mongoose from "mongoose";
 import path from "path";
 import axios from "axios";
-import { Problem } from "../models/problem.models";
-import { Code } from "../models/code.models";
+import { Problem } from "../models/problem.models.js";
+import { Code } from "../models/code.models.js";
 import fs from "fs/promises";
 
 const SANDBOX_ROOT = process.env.SANDBOX_ROOT || "F:/CodeArena/backend/sandbox"
