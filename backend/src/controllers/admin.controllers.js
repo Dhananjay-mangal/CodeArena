@@ -52,24 +52,26 @@ const change_role = asyncHandler(async (req, res) => {
 
 const accept_reject = asyncHandler(async (req, res) => {
     const { problem_id, decision } = req.body;
-    if (!mongoose.isValidObjectId(problem_id) || !decision) return res.status(400).json(new apiError(400, "Id or decision missing"));
-    if (!["accepted", "rejected"].includes(decision)) return res.status(400).json(new apiError(400, "Invalid decision"));
+    if (!mongoose.isValidObjectId(problem_id) || !decision) return res.status(400).json(new apiError(400, "Problem ID or decision is missing"));
 
+    if (!["accepted", "rejected"].includes(decision)) return res.status(400).json(new apiError(400, "Invalid decision. Use accepted or rejected"));
     const problem = await Problem.findById(problem_id);
-    if (!problem) return res.status(401).json(new apiError(401, "Problem does not exist"));
 
-    if (problem.state !== "pending") return res.status(400).json(new apiError(400, `Problem is already ${problem.state}`));
+    if (!problem) return res.status(404).json(new apiError(404, "Problem does not exist"));
+
+    if (problem.State !== "Pending") return res.status(400).json(new apiError(400, `Problem is already ${problem.State}`));
 
     if (decision === "accepted") {
-        problem.state = "accepted";
+        problem.State = "Accepted";
         await problem.save();
-    } else if (decision === "rejected") {
-        await Code.deleteMany({ problem_id });
-        await Problem.findByIdAndDelete(problem_id);
-    } else {
-        return res.status(404).json(new apiError(404,"Invalid decision"));
+        return res.status(200).json(new apiResponse(200, problem, "Problem accepted successfully"));
     }
-    return res.status(200).json(new apiResponse(200, null, `Problem ${decision}`));
+
+    if (decision === "rejected") {
+        await Code.deleteMany({ problem_id: problem._id });
+        await Problem.findByIdAndDelete(problem_id);
+        return res.status(200).json(new apiResponse(200, null, "Problem rejected and deleted successfully"));
+    }
 });
 
 export {
