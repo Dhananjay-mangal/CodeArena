@@ -112,7 +112,7 @@ const submit_problem = asyncHandler(async (req, res) => {
 
         if (!testcase_path || !expected_path) return res.status(500).json(new apiError(500, "Error uploading the files"));
 
-        const pro = await Problem.create({ problem: problem, difficulty: difficulty, submiter: req.user._id, input_lines: nums[1], output_lines: nums[0], testcases: testcase_path, expected: expected_path, time_limit: nums[2], memory_limit: nums[3], title: title.trim(), state: req.user.role === "admin" ? "accepted" : "pending", });
+        const pro = await Problem.create({ problem: problem, difficulty: difficulty, submitter: req.user._id, input_lines: nums[1], output_lines: nums[0], testcases: testcase_path, expected: expected_path, time_limit: nums[2], memory_limit: nums[3], title: title.trim(), state: req.user.role === "admin" ? "accepted" : "pending", });
         const created = await Problem.findById(pro._id).select("-input_lines -output_lines -testcases -expected");
 
         if (!created) return res.status(500).json(new apiError(500, "Error saving the problem"));
