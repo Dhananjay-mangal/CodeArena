@@ -20,10 +20,7 @@ problemRouter.route("/get-history").post(verifyJWT, get_history_prob);
 problemRouter.route("/submit-problem").post(
     verifyJWT,
     verifyPS,
-    upload.fields([{ name: "testcases", maxCount: 1 }, {
-        name: "expected",
-        maxCount: 1
-    }]),
+    upload.fields([{ name: "testcases", maxCount: 1 }, {name: "expected",maxCount: 1}]),
     submit_problem
 );
 

@@ -1,5 +1,6 @@
-import {v2 as cloudinary} from "cloudinary";
+import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
+import path from "path";
 
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -8,22 +9,22 @@ cloudinary.config({
 })
 
 const fileUpload = async (localFilePath) => {
-    if(!localFilePath) throw new Error("File path is required");
-    
-    try{
+    if (!localFilePath) throw new Error("File path is required");
+
+    try {
         const result = await cloudinary.uploader.upload(
-        path.resolve(localFilePath),
-        {
-            "resource_type": "auto"
-        });
+            path.resolve(localFilePath),
+            {
+                "resource_type": "auto"
+            });
         return result.secure_url;
-    }catch(error){
+    } catch (error) {
         throw new Error("File upload failed: " + error.message);
-    }finally{
-        if(fs.existsSync(localFilePath)){
+    } finally {
+        if (fs.existsSync(localFilePath)) {
             fs.unlinkSync(localFilePath);
         }
-    }  
+    }
 }
 
 export { fileUpload }
