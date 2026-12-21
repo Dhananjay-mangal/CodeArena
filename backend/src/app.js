@@ -5,6 +5,7 @@ import {userRouter} from "./routes/user.routes.js"
 import {systemRouter} from "./routes/system.routes.js"
 import { problemRouter } from "./routes/problem.routes.js"
 import { adminRouter } from "./routes/admin.routes.js"
+import { submissionRouter } from "./routes/submission.routes.js"
 import path from "path"
 
 const app = express()
@@ -33,5 +34,6 @@ app.use("/api", systemRouter);
 app.use("/api", userRouter); 
 app.use("/api", problemRouter);
 app.use("/api", adminRouter);
+app.use("/api", submissionRouter);
 
 export {app}
