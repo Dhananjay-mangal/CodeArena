@@ -7,7 +7,7 @@ import Problem from "@/pages/Problem";
 import Submission from "@/pages/Submission";
 import Profile from "@/pages/Profile";
 import SubmitProblem from "@/pages/SubmitProblem";
-import ReviewProblemPage from "@/pages/ReviewProblemPage";
+import ReviewProblems from "@/pages/ReviewProblems";
 import Users from "@/pages/Users";
 
 export default function App() {
@@ -30,7 +30,7 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute roles={["admin"]} />}>
-        <Route path="/review-problem" element={<ReviewProblemPage />} />
+        <Route path="/review-problem" element={<ReviewProblems />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
