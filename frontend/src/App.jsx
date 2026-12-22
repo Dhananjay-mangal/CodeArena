@@ -1,47 +1,40 @@
-import { Logo } from "@/components/Logo";
-import { VerdictBadge } from "@/components/VerdictBadge";
-import { DifficultyText } from "@/components/DifficultyText";
-
-const VERDICTS = [
-  "Accepted",
-  "Wrong Answer",
-  "Time Limit Exceeded",
-  "Memory Limit Exceeded",
-  "Compilation Error",
-  "Runtime/Compilation error",
-  "System Error",
-];
-
-const DIFFICULTIES = ["Easy", "Medium", "Hard"];
+import { Navigate, Route, Routes } from "react-router-dom";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
+import ArenaPage from "@/pages/ArenaPage";
+import LoginPage from "@/pages/LoginPage";
+import RegisterPage from "@/pages/RegisterPage";
+import ProblemPage from "@/pages/ProblemPage";
+import SubmissionPage from "@/pages/SubmissionPage";
+import ProfilePage from "@/pages/ProfilePage";
+import UserProfilePage from "@/pages/UserProfilePage";
+import SubmitProblemPage from "@/pages/SubmitProblemPage";
+import ReviewProblemPage from "@/pages/ReviewProblemPage";
+import AllUsersPage from "@/pages/AllUsersPage";
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
-      <div className="w-full max-w-xl rounded-xl border border-border bg-card p-8 flex flex-col items-center gap-8 text-center">
-        <Logo className="justify-center" iconClassName="size-7" textClassName="text-2xl" />
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
-        <div className="w-full space-y-3">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Verdicts
-          </h2>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {VERDICTS.map((verdict) => (
-              <VerdictBadge key={verdict} verdict={verdict} />
-            ))}
-          </div>
-        </div>
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<ArenaPage />} />
+        <Route path="/problem/:id" element={<ProblemPage />} />
+        <Route path="/submission/:id" element={<SubmissionPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/user/:id" element={<UserProfilePage />} />
+        <Route path="/all-users" element={<AllUsersPage />} />
+      </Route>
 
-        <div className="w-full space-y-3">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Difficulties
-          </h2>
-          <div className="flex items-center justify-center gap-6">
-            {DIFFICULTIES.map((difficulty) => (
-              <DifficultyText key={difficulty} difficulty={difficulty} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </main>
+      <Route element={<ProtectedRoute roles={["setter", "admin"]} />}>
+        <Route path="/submit-problem" element={<SubmitProblemPage />} />
+      </Route>
+
+      <Route element={<ProtectedRoute roles={["admin"]} />}>
+        <Route path="/review-problem" element={<ReviewProblemPage />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
