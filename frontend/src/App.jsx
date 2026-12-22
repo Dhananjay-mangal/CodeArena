@@ -3,7 +3,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Home from "@/pages/Home";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
-import ProblemPage from "@/pages/ProblemPage";
+import Problem from "@/pages/Problem";
 import SubmissionPage from "@/pages/SubmissionPage";
 import ProfilePage from "@/pages/ProfilePage";
 import UserProfilePage from "@/pages/UserProfilePage";
@@ -19,7 +19,7 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/" element={<Home />} />
-        <Route path="/problem/:id" element={<ProblemPage />} />
+        <Route path="/problem/:id" element={<Problem />} />
         <Route path="/submission/:id" element={<SubmissionPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/user/:id" element={<UserProfilePage />} />
