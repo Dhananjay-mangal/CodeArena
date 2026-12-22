@@ -5,8 +5,7 @@ import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import Problem from "@/pages/Problem";
 import Submission from "@/pages/Submission";
-import ProfilePage from "@/pages/ProfilePage";
-import UserProfilePage from "@/pages/UserProfilePage";
+import Profile from "@/pages/Profile";
 import SubmitProblemPage from "@/pages/SubmitProblemPage";
 import ReviewProblemPage from "@/pages/ReviewProblemPage";
 import AllUsersPage from "@/pages/AllUsersPage";
@@ -21,8 +20,8 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/problem/:id" element={<Problem />} />
         <Route path="/submission/:id" element={<Submission />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/user/:id" element={<UserProfilePage />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/user/:id" element={<Profile />} />
         <Route path="/all-users" element={<AllUsersPage />} />
       </Route>
 

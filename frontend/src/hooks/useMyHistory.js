@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import api, { getErrorMessage } from "@/lib/api";
 
-export function useMyHistory() {
+export function useMyHistory(enabled = true) {
   const [history, setHistory] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(enabled));
   const [error, setError] = useState("");
 
   const fetchHistory = useCallback(async () => {
@@ -24,6 +24,7 @@ export function useMyHistory() {
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
 
     (async () => {
@@ -47,7 +48,7 @@ export function useMyHistory() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [enabled]);
 
   return { history, loading, error, refetch: fetchHistory };
 }
