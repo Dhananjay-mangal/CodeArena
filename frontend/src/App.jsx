@@ -6,7 +6,7 @@ import Register from "@/pages/Register";
 import Problem from "@/pages/Problem";
 import Submission from "@/pages/Submission";
 import Profile from "@/pages/Profile";
-import SubmitProblemPage from "@/pages/SubmitProblemPage";
+import SubmitProblem from "@/pages/SubmitProblem";
 import ReviewProblemPage from "@/pages/ReviewProblemPage";
 import Users from "@/pages/Users";
 
@@ -26,7 +26,7 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute roles={["setter", "admin"]} />}>
-        <Route path="/submit-problem" element={<SubmitProblemPage />} />
+        <Route path="/submit-problem" element={<SubmitProblem />} />
       </Route>
 
       <Route element={<ProtectedRoute roles={["admin"]} />}>
