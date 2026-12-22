@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
-import ArenaPage from "@/pages/ArenaPage";
+import Home from "@/pages/Home";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import ProblemPage from "@/pages/ProblemPage";
@@ -18,7 +18,7 @@ export default function App() {
       <Route path="/register" element={<Register />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<ArenaPage />} />
+        <Route path="/" element={<Home />} />
         <Route path="/problem/:id" element={<ProblemPage />} />
         <Route path="/submission/:id" element={<SubmissionPage />} />
         <Route path="/profile" element={<ProfilePage />} />
