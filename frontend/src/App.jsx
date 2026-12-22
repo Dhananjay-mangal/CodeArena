@@ -8,7 +8,7 @@ import Submission from "@/pages/Submission";
 import Profile from "@/pages/Profile";
 import SubmitProblemPage from "@/pages/SubmitProblemPage";
 import ReviewProblemPage from "@/pages/ReviewProblemPage";
-import AllUsersPage from "@/pages/AllUsersPage";
+import Users from "@/pages/Users";
 
 export default function App() {
   return (
@@ -22,7 +22,7 @@ export default function App() {
         <Route path="/submission/:id" element={<Submission />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/user/:id" element={<Profile />} />
-        <Route path="/all-users" element={<AllUsersPage />} />
+        <Route path="/all-users" element={<Users />} />
       </Route>
 
       <Route element={<ProtectedRoute roles={["setter", "admin"]} />}>
