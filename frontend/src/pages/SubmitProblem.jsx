@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/context/AuthContext";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useSubmitProblem } from "@/hooks/useSubmitProblem";
 
 const EXAMPLE_INPUT = `3
@@ -27,6 +28,7 @@ const EXAMPLE_OUTPUT = `3
 3`;
 
 export default function SubmitProblem() {
+  usePageTitle("Create Challenge");
   const { user } = useAuth();
   const { submitProblem, loading } = useSubmitProblem();
 

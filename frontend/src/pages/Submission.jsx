@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTheme } from "@/context/ThemeContext";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useSubmissionDetails } from "@/hooks/useSubmissionDetails";
 import { formatRelativeTime } from "@/lib/formatTime";
 import { LANGUAGE_LABELS } from "@/lib/languages";
@@ -58,6 +59,10 @@ export default function Submission() {
     submission?.problemId && typeof submission.problemId === "object"
       ? submission.problemId
       : null;
+
+  usePageTitle(
+    problemObj?.title ? `Submission - ${problemObj.title}` : "Submission"
+  );
 
   const lineCount = (submission?.code || "").split("\n").length;
   const editorHeight = Math.min(520, Math.max(220, lineCount * 22 + 24));

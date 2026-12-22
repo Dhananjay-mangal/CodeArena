@@ -1,12 +1,8 @@
 import { useMemo } from "react";
 import { CheckCircle2, FileCode2, Percent } from "lucide-react";
+import { DifficultyText } from "@/components/DifficultyText";
 import { ProgressRing } from "@/components/ProgressRing";
-
-const DIFFICULTIES = [
-  { key: "Easy", label: "Easy", color: "#34d399" },
-  { key: "Medium", label: "Medium", color: "#fbbf24" },
-  { key: "Hard", label: "Hard", color: "#fb7185" },
-];
+import { DIFFICULTY_LEVELS, DIFFICULTY_STYLES } from "@/lib/styles";
 
 export function SolvedRings({ history = [], allProblems = [] }) {
   const { solvedTotal, problemTotal, counts, totalSubs, acceptedSubs, rate } =
@@ -86,15 +82,14 @@ export function SolvedRings({ history = [], allProblems = [] }) {
           </div>
 
           <div className="w-full flex-1 space-y-2.5">
-            {DIFFICULTIES.map(({ key, label, color }) => {
+            {DIFFICULTY_LEVELS.map((key) => {
               const { solved, total } = counts[key];
+              const barColor = DIFFICULTY_STYLES[key].color;
               const pct = total > 0 ? Math.min(100, Math.round((solved / total) * 100)) : 0;
               return (
                 <div key={key} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span style={{ color }} className="font-medium">
-                      {label}
-                    </span>
+                    <DifficultyText difficulty={key} className="text-xs" />
                     <span className="font-mono text-muted-foreground">
                       {solved} / {total}
                     </span>
@@ -104,7 +99,7 @@ export function SolvedRings({ history = [], allProblems = [] }) {
                       className="h-full rounded-full transition-all duration-300"
                       style={{
                         width: `${pct}%`,
-                        backgroundColor: color,
+                        backgroundColor: barColor,
                       }}
                     />
                   </div>

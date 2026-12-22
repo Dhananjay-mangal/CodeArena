@@ -71,7 +71,7 @@ export function EditorPane({
           <SelectTrigger
             size="sm"
             aria-label="Select programming language"
-            className="w-[140px] bg-elevated font-medium"
+            className="w-[118px] sm:w-[140px] bg-elevated font-medium"
           >
             <SelectValue placeholder="Language" />
           </SelectTrigger>

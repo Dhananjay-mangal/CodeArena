@@ -58,7 +58,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-card/80 backdrop-blur-md">
       <div className="flex h-full w-full items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-6 h-full">
+        <div className="flex items-center gap-2 sm:gap-6 h-full min-w-0">
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button

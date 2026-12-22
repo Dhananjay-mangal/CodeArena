@@ -41,6 +41,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useChangeUserRole } from "@/hooks/useChangeUserRole";
 import { useFetchUsers } from "@/hooks/useFetchUsers";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useRemoveUser } from "@/hooks/useRemoveUser";
 import { useSearchUsers } from "@/hooks/useSearchUsers";
 
@@ -68,6 +69,7 @@ function formatJoinedDate(dateStr) {
 }
 
 export default function Users() {
+  usePageTitle("Challengers");
   const { user: authUser } = useAuth();
   const isAdmin = authUser?.role === "admin";
 

@@ -11,6 +11,7 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { useHistory } from "@/hooks/useHistory";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useProblem } from "@/hooks/useProblem";
 import { useRunCode } from "@/hooks/useRunCode";
 import { useSolutions } from "@/hooks/useSolutions";
@@ -44,6 +45,7 @@ function ProblemWorkspace({ id }) {
     error: problemError,
     refetch: refetchProblem,
   } = useProblem(id);
+  usePageTitle(problem?.title || "Problem");
   const {
     solutions,
     loading: solutionsLoading,
@@ -194,15 +196,27 @@ function ProblemWorkspace({ id }) {
     <Layout fullHeight>
       {isDesktop ? (
         <ResizablePanelGroup orientation="horizontal" className="h-full w-full">
-          <ResizablePanel defaultSize="45%" minSize="30%">
+          <ResizablePanel
+            defaultSize="45%"
+            minSize="30%"
+            className="min-h-0 overflow-hidden"
+          >
             <ProblemPane {...problemPaneProps} />
           </ResizablePanel>
 
           <ResizableHandle withHandle />
 
-          <ResizablePanel defaultSize="55%" minSize="30%">
+          <ResizablePanel
+            defaultSize="55%"
+            minSize="30%"
+            className="min-h-0 overflow-hidden"
+          >
             <ResizablePanelGroup orientation="vertical" className="h-full w-full">
-              <ResizablePanel defaultSize="65%" minSize="25%">
+              <ResizablePanel
+                defaultSize="65%"
+                minSize="25%"
+                className="min-h-0 overflow-hidden"
+              >
                 <EditorPane {...editorPaneProps} />
               </ResizablePanel>
 
@@ -214,6 +228,7 @@ function ProblemWorkspace({ id }) {
                 minSize="15%"
                 collapsible
                 collapsedSize={40}
+                className="min-h-0 overflow-hidden"
                 onResize={(panelSize) => {
                   setIsConsoleCollapsed(panelSize.inPixels <= 48);
                 }}

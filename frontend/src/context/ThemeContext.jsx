@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const STORAGE_KEY = "codearena-theme";
 const ThemeContext = createContext({
-  theme: "dark",
+  theme: "light",
   setTheme: () => {},
   toggleTheme: () => {},
 });
@@ -10,9 +10,9 @@ const ThemeContext = createContext({
 function getInitialTheme() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === "light" ? "light" : "dark";
+    return stored === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 

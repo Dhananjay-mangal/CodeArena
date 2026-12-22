@@ -7,40 +7,17 @@ import {
   ExternalLink,
   XCircle,
 } from "lucide-react";
+import { VerdictBadge } from "@/components/VerdictBadge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getVerdictStyle } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-const VERDICT_META = {
-  Accepted: {
-    color: "text-emerald-500 dark:text-emerald-400",
-    Icon: CheckCircle2,
-  },
-  "Wrong Answer": {
-    color: "text-rose-600 dark:text-rose-400",
-    Icon: XCircle,
-  },
-  "Time Limit Exceeded": {
-    color: "text-orange-600 dark:text-orange-400",
-    Icon: AlertTriangle,
-  },
-  "Memory Limit Exceeded": {
-    color: "text-orange-600 dark:text-orange-400",
-    Icon: AlertTriangle,
-  },
-  "Compilation Error": {
-    color: "text-yellow-600 dark:text-yellow-400",
-    Icon: AlertTriangle,
-  },
-  "Runtime/Compilation error": {
-    color: "text-rose-600 dark:text-rose-400",
-    Icon: XCircle,
-  },
-  "System Error": {
-    color: "text-zinc-500 dark:text-zinc-400",
-    Icon: AlertTriangle,
-  },
+const VERDICT_ICONS = {
+  success: CheckCircle2,
+  error: XCircle,
+  warning: AlertTriangle,
 };
 
 function formatLines(lines) {
@@ -55,10 +32,8 @@ export function ConsolePane({
   isCollapsed,
   onToggleCollapse,
 }) {
-  const verdictMeta = result
-    ? VERDICT_META[result.verdict] || VERDICT_META["System Error"]
-    : null;
-  const VerdictIcon = verdictMeta?.Icon;
+  const verdictStyle = result ? getVerdictStyle(result.verdict) : null;
+  const VerdictIcon = verdictStyle ? VERDICT_ICONS[verdictStyle.kind] : null;
 
   const passedCases =
     result?.passed_cases ??
@@ -125,13 +100,14 @@ export function ConsolePane({
                 <div className="flex items-center gap-2.5">
                   {VerdictIcon && (
                     <VerdictIcon
-                      className={cn("size-6 shrink-0", verdictMeta.color)}
+                      className={cn("size-6 shrink-0", verdictStyle.textClass)}
                       aria-hidden="true"
                     />
                   )}
-                  <h3 className={cn("text-xl font-semibold", verdictMeta.color)}>
-                    {result.verdict}
-                  </h3>
+                  <VerdictBadge
+                    verdict={result.verdict}
+                    className="px-3 py-1 text-sm font-semibold"
+                  />
                 </div>
 
                 {result.submission_id && (

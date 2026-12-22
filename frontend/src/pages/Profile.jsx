@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/context/AuthContext";
 import { useFetchProblems } from "@/hooks/useFetchProblems";
 import { useMyHistory } from "@/hooks/useMyHistory";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useUserProfile } from "@/hooks/useUserProfile";
 
 export default function Profile() {
@@ -52,6 +53,13 @@ function ProfileWorkspace({ userId }) {
   const tabsRef = useRef(null);
 
   const profileUser = isOwnProfile ? authUser : otherUser;
+  usePageTitle(
+    isOwnProfile
+      ? "Profile"
+      : profileUser?.username
+        ? `@${profileUser.username}`
+        : "Profile"
+  );
   const history = isOwnProfile ? ownHistory : otherHistory;
   const loading = isOwnProfile
     ? ownHistoryLoading || problemsLoading

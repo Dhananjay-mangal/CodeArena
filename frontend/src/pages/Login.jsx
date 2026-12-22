@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { AuthBrandPanel } from "@/components/AuthBrandPanel";
 import { Logo } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { getErrorMessage } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export default function Login() {
+  usePageTitle("Sign In");
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);

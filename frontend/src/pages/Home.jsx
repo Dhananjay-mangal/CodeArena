@@ -33,28 +33,18 @@ import {
 } from "@/components/ui/table";
 import { useFetchProblems } from "@/hooks/useFetchProblems";
 import { useMyHistory } from "@/hooks/useMyHistory";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useSearchProblems } from "@/hooks/useSearchProblems";
 import { useSortProblems } from "@/hooks/useSortProblems";
 import { formatRelativeTime } from "@/lib/formatTime";
+import {
+  DIFFICULTY_LEVELS,
+  DIFFICULTY_STYLES,
+  getVerdictStyle,
+} from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-const DIFFICULTY_FILTERS = ["All", "Easy", "Medium", "Hard"];
-
-const DIFFICULTY_BARS = [
-  { key: "Easy", label: "Easy", color: "#34d399" },
-  { key: "Medium", label: "Medium", color: "#fbbf24" },
-  { key: "Hard", label: "Hard", color: "#fb7185" },
-];
-
-const VERDICT_DOT_COLORS = {
-  Accepted: "bg-emerald-500",
-  "Wrong Answer": "bg-rose-500",
-  "Time Limit Exceeded": "bg-orange-500",
-  "Memory Limit Exceeded": "bg-orange-500",
-  "Compilation Error": "bg-yellow-500",
-  "Runtime/Compilation error": "bg-rose-500",
-  "System Error": "bg-zinc-500",
-};
+const DIFFICULTY_FILTERS = ["All", ...DIFFICULTY_LEVELS];
 
 function formatAcceptance(accepted = 0, submissions = 0) {
   if (!submissions) return "0.0%";
@@ -62,6 +52,7 @@ function formatAcceptance(accepted = 0, submissions = 0) {
 }
 
 export default function Home() {
+  usePageTitle("Problems");
   const {
     problems: allProblems,
     loading: fetchLoading,
@@ -264,7 +255,7 @@ export default function Home() {
         {/* Main Column */}
         <section className="space-y-4 min-w-0">
           {/* Compact progress summary under lg */}
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3 lg:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 lg:hidden">
             <div className="flex items-center gap-3">
               <ProgressRing
                 solved={progressStats.solved}
@@ -284,11 +275,12 @@ export default function Home() {
             </div>
 
             <div className="flex items-center gap-3 text-xs font-mono">
-              {DIFFICULTY_BARS.map(({ key, color }) => (
+              {DIFFICULTY_LEVELS.map((key) => (
                 <div key={key} className="text-right">
-                  <span style={{ color }} className="block font-sans font-medium">
-                    {key}
-                  </span>
+                  <DifficultyText
+                    difficulty={key}
+                    className="block font-sans text-xs"
+                  />
                   <span className="text-muted-foreground">
                     {progressStats.counts[key].solved}/
                     {progressStats.counts[key].total}
@@ -454,10 +446,14 @@ export default function Home() {
               <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="w-14 pl-4">Status</TableHead>
-                    <TableHead>Title</TableHead>
-                    <TableHead className="w-28 text-right">Acceptance</TableHead>
-                    <TableHead className="w-28 pr-4 text-right">
+                    <TableHead className="w-10 sm:w-14 pl-3 sm:pl-4">
+                      Status
+                    </TableHead>
+                    <TableHead className="min-w-[140px]">Title</TableHead>
+                    <TableHead className="w-20 sm:w-28 text-right">
+                      Acceptance
+                    </TableHead>
+                    <TableHead className="w-20 sm:w-28 pr-3 sm:pr-4 text-right">
                       Difficulty
                     </TableHead>
                   </TableRow>
@@ -470,7 +466,7 @@ export default function Home() {
                         key={problem._id}
                         className="even:bg-elevated/40 hover:bg-elevated/70"
                       >
-                        <TableCell className="pl-4">
+                        <TableCell className="pl-3 sm:pl-4">
                           {isSolved ? (
                             <Check
                               className="size-4 text-[#34d399]"
@@ -492,7 +488,7 @@ export default function Home() {
                             problem.submissions
                           )}
                         </TableCell>
-                        <TableCell className="pr-4 text-right">
+                        <TableCell className="pr-3 sm:pr-4 text-right">
                           <DifficultyText difficulty={problem.difficulty} />
                         </TableCell>
                       </TableRow>
@@ -544,15 +540,17 @@ export default function Home() {
                 </div>
 
                 <div className="space-y-3">
-                  {DIFFICULTY_BARS.map(({ key, label, color }) => {
+                  {DIFFICULTY_LEVELS.map((key) => {
                     const { solved, total } = progressStats.counts[key];
+                    const barColor = DIFFICULTY_STYLES[key].color;
                     const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
                     return (
                       <div key={key} className="space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span style={{ color }} className="font-medium">
-                            {label}
-                          </span>
+                          <DifficultyText
+                            difficulty={key}
+                            className="text-xs"
+                          />
                           <span className="font-mono text-muted-foreground">
                             {solved} / {total}
                           </span>
@@ -562,7 +560,7 @@ export default function Home() {
                             className="h-full rounded-full transition-all duration-300"
                             style={{
                               width: `${pct}%`,
-                              backgroundColor: color,
+                              backgroundColor: barColor,
                             }}
                           />
                         </div>
@@ -593,8 +591,7 @@ export default function Home() {
             ) : (
               <ul className="space-y-2.5">
                 {recentSubmissions.map((sub) => {
-                  const dotColor =
-                    VERDICT_DOT_COLORS[sub.state] || "bg-zinc-500";
+                  const { dotClass } = getVerdictStyle(sub.state);
                   return (
                     <li
                       key={sub._id}
@@ -602,7 +599,7 @@ export default function Home() {
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <span
-                          className={cn("size-2 shrink-0 rounded-full", dotColor)}
+                          className={cn("size-2 shrink-0 rounded-full", dotClass)}
                           title={sub.state}
                           aria-label={sub.state}
                         />

@@ -32,11 +32,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { usePendingProblems } from "@/hooks/usePendingProblems";
 import { useReviewProblem } from "@/hooks/useReviewProblem";
 import { formatRelativeTime } from "@/lib/formatTime";
 
 export default function ReviewProblems() {
+  usePageTitle("Review Queue");
   const { problems, setProblems, loading, error, refetch } =
     usePendingProblems();
   const { reviewProblem } = useReviewProblem();
