@@ -1,6 +1,7 @@
 import { execFile } from "child_process";
 import { promisify } from "util";
 import fs from "fs/promises";
+import path from "path";
 
 const execFileAsync = promisify(execFile);
 
@@ -26,11 +27,13 @@ class ContainersPool {
 
         for (let i = 0; i < this.size; i++) {
             const name = `cp_${this.language}_worker${i}`;
+            const workerDir = path.join(SANDBOX_ROOT, name);
+            await fs.mkdir(workerDir, { recursive: true });
 
             // Remove an old container with the same name
             await execFileAsync("docker", ["rm", "-f", name]).catch(() => {});
 
-            // Create a new container
+            // Create a new isolated container with its own sandbox directory
             await execFileAsync("docker", [
                 "run",
                 "-dit",
@@ -39,9 +42,12 @@ class ContainersPool {
                 "--network", "none",
                 "--memory", "512m",
                 "--cpus", "1",
-                "--pids-limit", "256",
+                "--pids-limit", "128",
+                "--cap-drop", "ALL",
+                "--security-opt", "no-new-privileges",
+                "--tmpfs", "/tmp:rw,nosuid,nodev,size=64m",
 
-                "-v", `${SANDBOX_ROOT}:/usr/src/sandbox`,
+                "-v", `${workerDir}:/usr/src/sandbox`,
                 "-w", "/usr/src/sandbox",
 
                 this.image,

@@ -20,6 +20,7 @@ const codeSchema = new mongoose.Schema(
         },
         language: {
             type: String,
+            enum: ["c", "cpp", "java", "python", "javascript"],
         },
         state: {
             type: String,
@@ -27,6 +28,7 @@ const codeSchema = new mongoose.Schema(
                 "Pending",
                 "Accepted",
                 "Wrong Answer",
+                "Compilation Error",
                 "Runtime/Compilation error",
                 "Time Limit Exceeded",
                 "Memory Limit Exceeded",
